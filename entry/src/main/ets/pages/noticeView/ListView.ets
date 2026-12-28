@@ -134,7 +134,7 @@ export struct ListView {
   ListUpdate(getList: LazyDataSource<NoticeModel>) {
     Row() {
       List({ space: CommonConstants.SPACE_12 }) {
-        ForEach(getList.getDataList(), (item: NoticeModel) => {
+        LazyForEach(getList, (item: NoticeModel) => {
           ListItem() {
             Row() {
               Image(item.uri)
@@ -204,7 +204,7 @@ export struct ListView {
             .backgroundColor(Color.White)
             .borderRadius(12)
           }
-        })
+        }, (item: NoticeModel): string => item.id.toString())
       }
       .layoutWeight(CommonConstants.LAYOUT_WEIGHT)
       .scrollBar(BarState.Off)
